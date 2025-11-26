@@ -1,0 +1,505 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Quicksand:wght@400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+body,
+html {
+  height: 100dvh;
+  width: 100dvw;
+  background: #0e1a26;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.unlock-box {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nickname-input {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid #ffd700;
+  outline: none;
+  font-size: 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  width: 80%;
+}
+
+.unlock-btn {
+  padding: 10px 20px;
+  background: gold;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 0 15px gold;
+  transition: 0.3s;
+}
+
+.unlock-btn:hover {
+  background: #ffea75;
+  box-shadow: 0 0 25px #ffe066;
+}
+
+.welcome-note {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px gold;
+}
+.chapter-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #d48b39;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px rgba(255, 180, 120, 0.5);
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* 🌟 Golden Shining Frame for Cover Page */
+.cover.mystic-cover {
+  position: relative;
+  border: 4px solid gold;
+  border-radius: 15px;
+
+  /* ✨ inner glow */
+  box-shadow:
+    0 0 15px rgba(255, 215, 0, 0.7),
+    0 0 30px rgba(255, 215, 0, 0.5),
+    inset 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* ✨ Animated shining border */
+.cover.mystic-cover::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  padding: 3px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 215, 0, 0.9),
+    rgba(255, 240, 150, 0.7),
+    rgba(255, 215, 0, 1),
+    rgba(255, 240, 150, 0.7),
+    rgba(255, 215, 0, 0.9)
+  );
+
+  background-size: 300% 300%;
+  animation: goldenShine 4s linear infinite;
+
+  z-index: -1;
+  filter: blur(2px);
+}
+
+/* ✨ shine animation */
+@keyframes goldenShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.music-note-top {
+  font-size: 0.9rem;
+  color: #dd18dd;
+  opacity: 0.85;
+  margin-bottom: 15px;
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  text-shadow: 0 0 4px rgba(255, 200, 255, 0.5);
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokemon-logo {
+  width: 80%;
+  max-width: 300px;
+  margin-bottom: 20px;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.page {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f5f5 100%);
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.cover {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  font-weight: bold;
+}
+
+.pokemon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 5px;
+}
+
+.pokemon-container img {
+  width: 70%;
+  max-height: 200px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.pokemon-container img:hover {
+  transform: scale(1.05);
+}
+
+.pokemon-info {
+  width: 100%;
+}
+
+.pokemon-name {
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.pokemon-number {
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+
+.pokemon-type {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: clamp(0.6rem, 1.5vw, 0.9rem);
+  font-weight: 500;
+  color: white;
+  margin: 0 3px 5px 3px;
+}
+
+.type-electric {
+  background-color: #f1c40f;
+}
+
+.type-ground {
+  background-color: #e67e22;
+}
+
+.type-poison {
+  background-color: #9b59b6;
+}
+
+.type-fire {
+  background-color: #e74c3c;
+}
+
+.type-flying {
+  background-color: #3498db;
+}
+
+.type-water {
+  background-color: #2980b9;
+}
+
+.type-dark {
+  background-color: #34495e;
+}
+
+.type-fighting {
+  background-color: #d35400;
+}
+
+.type-steel {
+  background-color: #7f8c8d;
+}
+
+.type-rock {
+  background-color: #9a7b4f;
+}
+
+.pokemon-description {
+  font-size: 14px;
+  color: #34495e;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.demoPage {
+  background: #fff;
+  color: #000;
+}
+/* RAINBOW BANNER BASE */
+.rainbow-banner {
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.9s ease-out;
+
+  /* Animated rainbow */
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7a00,
+    #ffee00,
+    #63ff00,
+    #00ffd5,
+    #007bff,
+    #a400ff,
+    #ff00ea
+  );
+  background-size: 400% 400%;
+  animation: rainbowMove 5s linear infinite;
+
+  /* Soft bottom curve */
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 25px rgba(255, 255, 255, 0.4);
+}
+
+/* SHOW ANIMATION */
+.rainbow-banner.show {
+  top: 0;
+  opacity: 1;
+}
+
+/* TEXT */
+.birthday-text {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  padding: 0 10px;
+
+  text-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(255, 255, 255, 0.8);
+
+  animation: popText 1.2s ease-out forwards;
+}
+/* BOOK APPEAR ANIMATION */
+.book-appear-wrapper {
+  opacity: 0;
+  transform: scale(0.2);
+  animation: bookPopIn 1.3s ease-out forwards;
+  animation-delay: 0.3s;
+
+  /* Magical glow */
+  filter: drop-shadow(0 0 15px rgba(255, 200, 255, 0.6))
+          drop-shadow(0 0 25px rgba(150, 200, 255, 0.5));
+}
+
+/* Glow pulse for extra magic */
+@keyframes bookPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7))
+            drop-shadow(0 0 45px rgba(200, 150, 255, 0.5));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(200, 150, 255, 0.4))
+            drop-shadow(0 0 30px rgba(150, 200, 255, 0.3));
+  }
+}
+/* ====== Mystic Universe Cover Styling ====== */
+.cover.mystic-cover {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border-radius: 10px;
+  padding: 20px;
+  
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(120,80,255,0.2), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,120,200,0.15), transparent 40%),
+    linear-gradient(180deg, rgba(10,10,35,0.95), rgba(5,5,20,0.98));
+  
+  box-shadow: 0 0 20px rgba(140,120,255,0.3), 0 0 50px rgba(255,200,255,0.15);
+}
+
+/* Floating Nebula Animation */
+.cover.mystic-cover::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(200,150,255,0.15), transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(150,200,255,0.15), transparent 50%);
+  animation: nebulaFloat 12s ease-in-out infinite alternate;
+  filter: blur(30px);
+  z-index: 1;
+}
+
+/* Twinkling Stars */
+.cover.mystic-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(1.5px 1.5px at 80% 40%, white, transparent),
+    radial-gradient(1.2px 1.2px at 60% 15%, white, transparent);
+  animation: starsTwinkle 3s ease-in-out infinite;
+  opacity: .9;
+  z-index: 2;
+}
+.motivational-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  text-align: center;
+  height: 100%;
+}
+
+.motivation-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.2rem, 4vw, 1.8rem); /* auto-size based on device */
+  color: #ca8138;
+  line-height: 1.6; /* reduced for safety */
+  text-shadow: 0px 0px 8px rgba(255, 180, 255, 0.4);
+  padding: 10px 15px;
+  max-width: 95%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+
+@keyframes nebulaFloat {
+  0% { transform: translateX(-10px) translateY(-10px); }
+  100% { transform: translateX(10px) translateY(10px); }
+}
+
+@keyframes starsTwinkle {
+  0%,100% { opacity: .8; }
+  50% { opacity: 1; }
+}
+
+/* Rainbow Flow */
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* Pop Text Animation */
+@keyframes popText {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* EXTRA FOR SUPER SMALL PHONES */
+@media (max-width: 380px) {
+  .rainbow-banner {
+    padding: 10px 0;
+  }
+  .birthday-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* Make the flipbook display both pages on smaller screens */
+@media (max-width: 768px) {
+  .flipbook-mobile {
+    transform: scale(0.8); /* optional: scale to fit screen */
+  }
+
+  .flipbook-mobile .page {
+    width: 50%; /* each page takes half of the flipbook */
+    height: 100%;
+  }
+}
+
+.mobile-book {
+  transform: scale(1);
+}
+
+@media (max-width: 600px) {
+  .mobile-book {
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 400px) {
+  .mobile-book {
+    transform: scale(0.84);
+  }
+}
+
+@media (max-width: 330px) {
+  .mobile-book {
+    transform: scale(0.78);
+  }
+}
+@media (max-width: 400px) {
+  .motivation-text {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 330px) {
+  .motivation-text {
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+}
+
